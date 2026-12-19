@@ -1,0 +1,22 @@
+{
+  "id": "sensor-frame-route",
+  "title": "How sensor frames reach the client",
+  "extractor": {
+    "command": [
+      "python3",
+      ".github/projections/sensor-frame-route/extract.py"
+    ],
+    "sources": [
+      "src/services/sensors/depth-sensor.js",
+      "src/services/kinect-service.js",
+      "src/services/websocket-service.js",
+      "src/client/index.js"
+    ]
+  },
+  "renderer": "dag",
+  "presentation": {
+    "rendererOptions": {
+      "colorBy": "kind"
+    }
+  }
+}

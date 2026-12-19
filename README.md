@@ -1,8 +1,10 @@
-# Kinect-Node
+# Kinect Node
 
-A Node.js service that reads a Microsoft Kinect v2 sensor and streams its depth, color, body and infrared data to clients over a WebSocket. It is for developers who want Kinect data in a browser or another process without linking the Kinect SDK themselves.
+**Stream Kinect v2 sensor data over a WebSocket.** A Node.js service streams depth, color, body and infrared data to a browser or another process.
 
-This is a small hobby project, last changed in December 2024, and it has not been tested recently. The viewer app named in `package.json` is not in the repository, and several sensor features are unfinished (see [Status](#status)).
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](package.json) [![Package: 2.0.0](https://img.shields.io/badge/package-2.0.0-1bb39c)](package.json)
+
+> This hobby project has unfinished sensor features and does not include the viewer named in the package manifest. See [Status](#status).
 
 ## Requirements
 
@@ -34,6 +36,14 @@ Requiring `src/services/kinect-service.js` creates a `KinectService`, opens the 
 | Buffer pool, multi-source reader, logging | `src/services/buffer-pool.js`, `multi-source-reader.js`, `logging-service.js` |
 | Node client | `src/client/index.js` |
 | Tests (Mocha, Chai, Sinon) | `tests/` |
+
+## How sensor frames reach the client
+
+The sensor emits a frame. Kinect Service hands it to the WebSocket service, and the Node client emits a frame event when it receives the message. This diagram follows the source code.
+
+![How sensor frames reach the client. The sensor emits a frame. Kinect Service hands it to the WebSocket service, and the Node client emits a frame event when it receives the message. This diagram follows the source code.](docs/diagrams/sensor-frame-route/overview-dark.png)
+
+[Source and refresh command](docs/diagrams/sensor-frame-route/README.md) · [GitHub Next Projections](https://github.com/githubnext/projections)
 
 ## WebSocket protocol
 
