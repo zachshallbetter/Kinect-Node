@@ -1,8 +1,8 @@
-# Kinect-Node
+# Kinect Node
 
-A Node.js service that reads a Microsoft Kinect v2 sensor and streams its depth, color, body and infrared data to clients over a WebSocket. It is for developers who want Kinect data in a browser or another process without linking the Kinect SDK themselves.
+**Stream Kinect v2 sensor data over a WebSocket.** A Node.js service streams depth, color, body and infrared data to a browser or another process.
 
-This is a small hobby project, last changed in December 2024, and it has not been tested recently. The viewer app named in `package.json` is not in the repository, and several sensor features are unfinished (see [Status](#status)).
+> This hobby project has unfinished sensor features and does not include the viewer named in the package manifest. See [Status](#status).
 
 ## Requirements
 
